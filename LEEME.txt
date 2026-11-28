@@ -1,0 +1,28 @@
+CISCO NETLEX OFFLINE - INSTALACION ANDROID
+
+CONTENIDO
+- index.html: interfaz de la aplicación
+- app.js: buscador, conjugaciones y procesamiento de imagen
+- dictionary.json: glosario técnico inicial y verbos
+- styles.css: diseño adaptable
+- sw.js: caché offline
+- manifest.webmanifest e icon.svg: instalación e icono PWA
+
+INSTALACIÓN RECOMENDADA (PWA)
+1. Descomprime la carpeta en tu PC.
+2. Publica todos los archivos en un hosting HTTPS (por ejemplo, tu propio servidor web con HTTPS).
+3. En Android abre la URL con Chrome.
+4. Espera a que cargue por completo al menos una vez.
+5. Menú de Chrome (⋮) > "Instalar aplicación" o "Añadir a pantalla principal".
+6. Abre la app instalada una vez. Luego prueba activar modo avión y volver a abrirla.
+
+IMPORTANTE
+- Para que la cámara funcione, el sitio debe estar en HTTPS (o localhost durante pruebas) y debes conceder el permiso de cámara.
+- También puedes seleccionar una imagen desde la galería.
+- El procesamiento se realiza localmente: escalado y enfoque digital. No es una restauración por IA ni puede reconstruir detalles perdidos.
+- El diccionario incluido es una base inicial de estudio, no la totalidad de CCNA/CCNP/CCIE ni una copia de manuales oficiales Cisco.
+- La app es independiente y no está afiliada a Cisco.
+- El service worker requiere servir los archivos desde un servidor web; abrir index.html directamente como archivo local no instala la PWA correctamente.
+
+AMPLIACIÓN
+Edita dictionary.json para agregar términos siguiendo el formato de los objetos existentes. Para términos que sean verbos, agrega también una entrada en el arreglo "verbs" para mostrar las formas y los 12 tiempos verbales.

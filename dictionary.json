@@ -1,0 +1,694 @@
+{
+  "terms": [
+    {
+      "en": "router",
+      "es": "enrutador",
+      "definition": "Equipo que interconecta redes y reenvía paquetes según una tabla de enrutamiento.",
+      "level": "CCNA",
+      "example": "El router consulta la tabla de routing y selecciona la mejor ruta disponible.",
+      "command": "show ip route"
+    },
+    {
+      "en": "switch",
+      "es": "conmutador",
+      "definition": "Dispositivo que reenvía tramas Ethernet usando direcciones MAC.",
+      "level": "CCNA",
+      "example": "Un switch aprende direcciones MAC y construye su tabla CAM.",
+      "command": "show mac address-table"
+    },
+    {
+      "en": "routing",
+      "es": "enrutamiento",
+      "definition": "Proceso de selección del camino que siguen los paquetes entre redes.",
+      "level": "CCNA",
+      "example": "OSPF y BGP son protocolos utilizados para intercambiar rutas.",
+      "command": "show ip route"
+    },
+    {
+      "en": "switching",
+      "es": "conmutación",
+      "definition": "Reenvío de tramas dentro de una red de capa 2.",
+      "level": "CCNA",
+      "example": "La conmutación Ethernet utiliza direcciones MAC.",
+      "command": "show interfaces status"
+    },
+    {
+      "en": "default gateway",
+      "es": "puerta de enlace predeterminada",
+      "definition": "Router al que un host envía tráfico destinado a otras redes.",
+      "level": "CCNA",
+      "example": "Verifica que el gateway pertenezca a la misma subred del host.",
+      "command": "ip default-gateway 192.168.1.1"
+    },
+    {
+      "en": "subnet mask",
+      "es": "máscara de subred",
+      "definition": "Valor que separa la porción de red y host de una dirección IPv4.",
+      "level": "CCNA",
+      "example": "Una máscara /24 equivale a 255.255.255.0.",
+      "command": "show ip interface brief"
+    },
+    {
+      "en": "VLAN",
+      "es": "LAN virtual",
+      "definition": "Segmentación lógica de una red de capa 2.",
+      "level": "CCNA",
+      "example": "Cada VLAN constituye un dominio de broadcast independiente.",
+      "command": "show vlan brief"
+    },
+    {
+      "en": "trunk",
+      "es": "enlace troncal",
+      "definition": "Enlace que transporta tráfico de varias VLAN, normalmente etiquetado con 802.1Q.",
+      "level": "CCNA",
+      "example": "Configura el puerto troncal y permite únicamente las VLAN necesarias.",
+      "command": "switchport mode trunk"
+    },
+    {
+      "en": "access port",
+      "es": "puerto de acceso",
+      "definition": "Puerto de switch asociado normalmente a una sola VLAN de usuario.",
+      "level": "CCNA",
+      "example": "Asigna el puerto a la VLAN correspondiente.",
+      "command": "switchport mode access"
+    },
+    {
+      "en": "STP",
+      "es": "protocolo de árbol de expansión",
+      "definition": "Protocolo que evita bucles de capa 2 bloqueando enlaces redundantes.",
+      "level": "CCNA",
+      "example": "Rapid PVST+ calcula una topología libre de bucles por VLAN.",
+      "command": "show spanning-tree"
+    },
+    {
+      "en": "root bridge",
+      "es": "puente raíz",
+      "definition": "Switch elegido como referencia para el cálculo de STP.",
+      "level": "CCNA",
+      "example": "El bridge ID más bajo gana la elección de root bridge.",
+      "command": "show spanning-tree root"
+    },
+    {
+      "en": "EtherChannel",
+      "es": "canal de Ethernet",
+      "definition": "Agrupación lógica de varios enlaces físicos en un solo enlace.",
+      "level": "CCNP",
+      "example": "LACP negocia la formación del bundle entre dispositivos compatibles.",
+      "command": "show etherchannel summary"
+    },
+    {
+      "en": "OSPF",
+      "es": "Open Shortest Path First",
+      "definition": "Protocolo de enrutamiento dinámico de estado de enlace.",
+      "level": "CCNA",
+      "example": "OSPF utiliza áreas, LSAs y el algoritmo SPF de Dijkstra.",
+      "command": "show ip ospf neighbor"
+    },
+    {
+      "en": "neighbor",
+      "es": "vecino",
+      "definition": "Dispositivo adyacente con el que un protocolo establece una relación.",
+      "level": "CCNA",
+      "example": "En OSPF, los vecinos intercambian información para formar adyacencias.",
+      "command": "show ip ospf neighbor"
+    },
+    {
+      "en": "adjacency",
+      "es": "adyacencia",
+      "definition": "Relación formada entre routers para intercambiar información de routing.",
+      "level": "CCNA",
+      "example": "En redes broadcast OSPF, no todos los vecinos llegan necesariamente a FULL entre sí.",
+      "command": "show ip ospf neighbor"
+    },
+    {
+      "en": "DR",
+      "es": "router designado",
+      "definition": "Router elegido en una red multiacceso OSPF para reducir intercambios de adyacencia.",
+      "level": "CCNA",
+      "example": "El DR centraliza la relación de adyacencia con los routers DROTHER.",
+      "command": "show ip ospf interface"
+    },
+    {
+      "en": "BDR",
+      "es": "router designado de respaldo",
+      "definition": "Router que asume el rol de DR si el DR actual falla.",
+      "level": "CCNA",
+      "example": "El BDR mantiene sincronizada la base de datos de estado de enlace.",
+      "command": "show ip ospf neighbor"
+    },
+    {
+      "en": "LSA",
+      "es": "anuncio de estado de enlace",
+      "definition": "Unidad de información que OSPF distribuye para describir la topología.",
+      "level": "CCNP",
+      "example": "Los routers inundan LSAs dentro del alcance definido por su tipo.",
+      "command": "show ip ospf database"
+    },
+    {
+      "en": "area",
+      "es": "área",
+      "definition": "División lógica de un dominio OSPF para mejorar escalabilidad.",
+      "level": "CCNA",
+      "example": "El área backbone es el área 0.",
+      "command": "router ospf 1"
+    },
+    {
+      "en": "BGP",
+      "es": "Border Gateway Protocol",
+      "definition": "Protocolo de routing entre sistemas autónomos, basado en atributos de ruta.",
+      "level": "CCNP",
+      "example": "BGP selecciona rutas mediante atributos como LOCAL_PREF y AS_PATH.",
+      "command": "show ip bgp summary"
+    },
+    {
+      "en": "AS_PATH",
+      "es": "ruta de sistemas autónomos",
+      "definition": "Atributo BGP que registra los sistemas autónomos atravesados por una ruta.",
+      "level": "CCNP",
+      "example": "AS_PATH ayuda a prevenir bucles entre sistemas autónomos.",
+      "command": "show ip bgp"
+    },
+    {
+      "en": "route map",
+      "es": "mapa de rutas",
+      "definition": "Mecanismo para aplicar políticas de filtrado o modificación de rutas.",
+      "level": "CCNP",
+      "example": "Un route-map puede modificar atributos BGP o controlar redistribución.",
+      "command": "route-map POLICY permit 10"
+    },
+    {
+      "en": "redistribution",
+      "es": "redistribución",
+      "definition": "Intercambio de rutas entre diferentes protocolos de enrutamiento.",
+      "level": "CCNP",
+      "example": "La redistribución debe controlar métricas y evitar bucles.",
+      "command": "redistribute ospf 10"
+    },
+    {
+      "en": "ACL",
+      "es": "lista de control de acceso",
+      "definition": "Conjunto de reglas que permite o deniega tráfico según criterios definidos.",
+      "level": "CCNA",
+      "example": "Las ACL extendidas pueden filtrar por IP, protocolo y puertos.",
+      "command": "show access-lists"
+    },
+    {
+      "en": "NAT",
+      "es": "traducción de direcciones de red",
+      "definition": "Técnica que modifica direcciones IP, comúnmente entre redes privadas y públicas.",
+      "level": "CCNA",
+      "example": "PAT permite que varios hosts compartan una dirección pública.",
+      "command": "show ip nat translations"
+    },
+    {
+      "en": "DHCP",
+      "es": "protocolo de configuración dinámica de host",
+      "definition": "Asigna automáticamente direcciones IP y otros parámetros a clientes.",
+      "level": "CCNA",
+      "example": "El proceso típico es Discover, Offer, Request y Acknowledge.",
+      "command": "show ip dhcp binding"
+    },
+    {
+      "en": "DNS",
+      "es": "sistema de nombres de dominio",
+      "definition": "Traduce nombres de dominio a direcciones IP y otros registros.",
+      "level": "CCNA",
+      "example": "Un cliente consulta DNS para resolver nombres.",
+      "command": "ip name-server 8.8.8.8"
+    },
+    {
+      "en": "HSRP",
+      "es": "Hot Standby Router Protocol",
+      "definition": "Protocolo de redundancia de primer salto propietario de Cisco.",
+      "level": "CCNA",
+      "example": "HSRP ofrece una puerta de enlace virtual con roles Active y Standby.",
+      "command": "show standby brief"
+    },
+    {
+      "en": "VRRP",
+      "es": "Virtual Router Redundancy Protocol",
+      "definition": "Protocolo estándar de redundancia de gateway de primer salto.",
+      "level": "CCNP",
+      "example": "VRRP proporciona una dirección IP virtual compartida.",
+      "command": "show vrrp"
+    },
+    {
+      "en": "QoS",
+      "es": "calidad de servicio",
+      "definition": "Técnicas para clasificar, marcar, priorizar y administrar tráfico de red.",
+      "level": "CCNP",
+      "example": "QoS ayuda a proteger voz y video frente a congestión.",
+      "command": "show policy-map interface"
+    },
+    {
+      "en": "latency",
+      "es": "latencia",
+      "definition": "Tiempo que tarda un paquete en viajar desde origen hasta destino.",
+      "level": "CCNA",
+      "example": "La latencia elevada afecta aplicaciones interactivas y voz.",
+      "command": "ping"
+    },
+    {
+      "en": "jitter",
+      "es": "variación de retardo",
+      "definition": "Variación en el tiempo de llegada de paquetes consecutivos.",
+      "level": "CCNP",
+      "example": "El jitter es importante para la calidad de voz y video.",
+      "command": "show call active voice"
+    },
+    {
+      "en": "packet loss",
+      "es": "pérdida de paquetes",
+      "definition": "Porcentaje de paquetes que no llegan a su destino.",
+      "level": "CCNA",
+      "example": "La pérdida puede indicar congestión, errores físicos o fallas de enlace.",
+      "command": "show interfaces counters errors"
+    },
+    {
+      "en": "MTU",
+      "es": "unidad máxima de transmisión",
+      "definition": "Tamaño máximo de paquete o trama que una interfaz puede transportar sin fragmentación a ese nivel.",
+      "level": "CCNP",
+      "example": "Una MTU inconsistente puede causar problemas de conectividad.",
+      "command": "show interfaces"
+    },
+    {
+      "en": "MPLS",
+      "es": "conmutación de etiquetas multiprotocolo",
+      "definition": "Tecnología que reenvía tráfico mediante etiquetas en lugar de búsquedas IP tradicionales en cada salto.",
+      "level": "CCNP",
+      "example": "MPLS utiliza etiquetas para transportar tráfico a través del core.",
+      "command": "show mpls forwarding-table"
+    },
+    {
+      "en": "VRF",
+      "es": "enrutamiento y reenvío virtual",
+      "definition": "Instancia lógica de tabla de routing que mantiene separados distintos dominios de enrutamiento.",
+      "level": "CCNP",
+      "example": "VRF permite aislar redes de clientes en un mismo router.",
+      "command": "show ip vrf"
+    },
+    {
+      "en": "SD-WAN",
+      "es": "red de área amplia definida por software",
+      "definition": "Arquitectura que centraliza políticas y selecciona caminos WAN según aplicaciones y condiciones.",
+      "level": "CCNP",
+      "example": "La solución SD-WAN puede seleccionar enlaces según pérdida, latencia y jitter.",
+      "command": "show sdwan control connections"
+    },
+    {
+      "en": "IPsec",
+      "es": "seguridad del protocolo IP",
+      "definition": "Conjunto de protocolos para proteger comunicaciones IP mediante autenticación y cifrado.",
+      "level": "CCNP",
+      "example": "IPsec puede crear túneles VPN site-to-site.",
+      "command": "show crypto isakmp sa"
+    },
+    {
+      "en": "AAA",
+      "es": "autenticación, autorización y auditoría",
+      "definition": "Marco para controlar identidad, permisos y registro de accesos.",
+      "level": "CCNA",
+      "example": "TACACS+ y RADIUS son protocolos usados para AAA.",
+      "command": "aaa new-model"
+    },
+    {
+      "en": "RADIUS",
+      "es": "servicio de usuario de acceso telefónico de autenticación remota",
+      "definition": "Protocolo AAA que centraliza autenticación y autorización de acceso a red.",
+      "level": "CCNA",
+      "example": "RADIUS se usa para autenticar administradores o usuarios de acceso.",
+      "command": "show aaa servers"
+    },
+    {
+      "en": "TACACS+",
+      "es": "sistema de control de acceso de controladora de acceso al terminal",
+      "definition": "Protocolo AAA usado habitualmente para administrar acceso a equipos de red.",
+      "level": "CCNP",
+      "example": "TACACS+ separa autenticación, autorización y accounting.",
+      "command": "tacacs server TAC1"
+    },
+    {
+      "en": "port security",
+      "es": "seguridad de puerto",
+      "definition": "Función de switch que limita qué direcciones MAC pueden utilizar un puerto.",
+      "level": "CCNA",
+      "example": "Puede restringir el número de MAC aprendidas en un puerto.",
+      "command": "switchport port-security"
+    },
+    {
+      "en": "SPAN",
+      "es": "analizador de puertos conmutados",
+      "definition": "Función que copia tráfico de puertos o VLAN hacia un puerto de monitorización.",
+      "level": "CCNP",
+      "example": "SPAN permite analizar tráfico con Wireshark.",
+      "command": "monitor session 1 source interface Gi1/0/1"
+    },
+    {
+      "en": "NetFlow",
+      "es": "flujo de red",
+      "definition": "Tecnología de telemetría que resume conversaciones de tráfico IP.",
+      "level": "CCNP",
+      "example": "NetFlow permite analizar quién habla con quién y cuánto tráfico genera.",
+      "command": "show ip flow export"
+    },
+    {
+      "en": "syslog",
+      "es": "registro de eventos del sistema",
+      "definition": "Mecanismo para enviar mensajes de eventos a un servidor central.",
+      "level": "CCNA",
+      "example": "Centralizar syslog facilita auditoría y troubleshooting.",
+      "command": "logging host 192.0.2.10"
+    },
+    {
+      "en": "SNMP",
+      "es": "protocolo simple de administración de red",
+      "definition": "Protocolo para supervisar y administrar dispositivos mediante MIBs y OIDs.",
+      "level": "CCNA",
+      "example": "SNMPv3 agrega autenticación y privacidad.",
+      "command": "show snmp"
+    },
+    {
+      "en": "troubleshooting",
+      "es": "resolución de problemas",
+      "definition": "Proceso sistemático para identificar, aislar y corregir fallas.",
+      "level": "CCNA",
+      "example": "Comienza recopilando síntomas y verificando la capa física.",
+      "command": "show interfaces"
+    },
+    {
+      "en": "encapsulation",
+      "es": "encapsulación",
+      "definition": "Proceso de añadir cabeceras y, según la capa, tráileres a los datos.",
+      "level": "CCNA",
+      "example": "Ethernet encapsula paquetes IP dentro de tramas.",
+      "command": "show interfaces"
+    },
+    {
+      "en": "broadcast domain",
+      "es": "dominio de difusión",
+      "definition": "Conjunto de dispositivos que reciben una trama broadcast de capa 2.",
+      "level": "CCNA",
+      "example": "Los routers separan dominios de broadcast; las VLAN también los segmentan.",
+      "command": "show vlan brief"
+    },
+    {
+      "en": "collision domain",
+      "es": "dominio de colisión",
+      "definition": "Segmento de red donde podrían producirse colisiones Ethernet.",
+      "level": "CCNA",
+      "example": "En Ethernet conmutada full-duplex no se producen colisiones normales.",
+      "command": "show interfaces"
+    },
+    {
+      "en": "firmware",
+      "es": "microprograma",
+      "definition": "Software integrado que controla el funcionamiento de un dispositivo.",
+      "level": "CCNA",
+      "example": "Verifica compatibilidad y versión antes de actualizar firmware.",
+      "command": "show version"
+    },
+    {
+      "en": "failover",
+      "es": "conmutación por falla",
+      "definition": "Cambio automático a un componente o camino redundante cuando falla el principal.",
+      "level": "CCNP",
+      "example": "La redundancia permite mantener el servicio durante una falla.",
+      "command": "show redundancy"
+    },
+    {
+      "en": "convergence",
+      "es": "convergencia",
+      "definition": "Estado en el que los routers han actualizado su información y tienen una visión consistente de la topología.",
+      "level": "CCNP",
+      "example": "Una convergencia rápida reduce el impacto de fallas.",
+      "command": "show ip protocols"
+    },
+    {
+      "en": "throughput",
+      "es": "rendimiento efectivo",
+      "definition": "Cantidad real de datos transmitidos correctamente por unidad de tiempo.",
+      "level": "CCNA",
+      "example": "El throughput puede ser menor que el ancho de banda nominal.",
+      "command": "show interfaces"
+    }
+  ],
+  "verbs": [
+    {
+      "base": "be",
+      "meaning": "ser / estar",
+      "past": "was/were",
+      "participle": "been",
+      "third": "am/is/are",
+      "ing": "being"
+    },
+    {
+      "base": "have",
+      "meaning": "tener / haber",
+      "past": "had",
+      "participle": "had",
+      "third": "has",
+      "ing": "having"
+    },
+    {
+      "base": "do",
+      "meaning": "hacer",
+      "past": "did",
+      "participle": "done",
+      "third": "does",
+      "ing": "doing"
+    },
+    {
+      "base": "go",
+      "meaning": "ir",
+      "past": "went",
+      "participle": "gone",
+      "third": "goes",
+      "ing": "going"
+    },
+    {
+      "base": "get",
+      "meaning": "obtener / conseguir",
+      "past": "got",
+      "participle": "got / gotten",
+      "third": "gets",
+      "ing": "getting"
+    },
+    {
+      "base": "make",
+      "meaning": "hacer / crear",
+      "past": "made",
+      "participle": "made",
+      "third": "makes",
+      "ing": "making"
+    },
+    {
+      "base": "send",
+      "meaning": "enviar",
+      "past": "sent",
+      "participle": "sent",
+      "third": "sends",
+      "ing": "sending"
+    },
+    {
+      "base": "receive",
+      "meaning": "recibir",
+      "past": "received",
+      "participle": "received",
+      "third": "receives",
+      "ing": "receiving"
+    },
+    {
+      "base": "run",
+      "meaning": "ejecutar / funcionar",
+      "past": "ran",
+      "participle": "run",
+      "third": "runs",
+      "ing": "running"
+    },
+    {
+      "base": "write",
+      "meaning": "escribir",
+      "past": "wrote",
+      "participle": "written",
+      "third": "writes",
+      "ing": "writing"
+    },
+    {
+      "base": "read",
+      "meaning": "leer",
+      "past": "read",
+      "participle": "read",
+      "third": "reads",
+      "ing": "reading"
+    },
+    {
+      "base": "build",
+      "meaning": "construir",
+      "past": "built",
+      "participle": "built",
+      "third": "builds",
+      "ing": "building"
+    },
+    {
+      "base": "find",
+      "meaning": "encontrar",
+      "past": "found",
+      "participle": "found",
+      "third": "finds",
+      "ing": "finding"
+    },
+    {
+      "base": "keep",
+      "meaning": "mantener",
+      "past": "kept",
+      "participle": "kept",
+      "third": "keeps",
+      "ing": "keeping"
+    },
+    {
+      "base": "set",
+      "meaning": "configurar / establecer",
+      "past": "set",
+      "participle": "set",
+      "third": "sets",
+      "ing": "setting"
+    },
+    {
+      "base": "take",
+      "meaning": "tomar / llevar",
+      "past": "took",
+      "participle": "taken",
+      "third": "takes",
+      "ing": "taking"
+    },
+    {
+      "base": "begin",
+      "meaning": "comenzar",
+      "past": "began",
+      "participle": "begun",
+      "third": "begins",
+      "ing": "beginning"
+    },
+    {
+      "base": "choose",
+      "meaning": "elegir",
+      "past": "chose",
+      "participle": "chosen",
+      "third": "chooses",
+      "ing": "choosing"
+    },
+    {
+      "base": "break",
+      "meaning": "romper",
+      "past": "broke",
+      "participle": "broken",
+      "third": "breaks",
+      "ing": "breaking"
+    },
+    {
+      "base": "see",
+      "meaning": "ver",
+      "past": "saw",
+      "participle": "seen",
+      "third": "sees",
+      "ing": "seeing"
+    },
+    {
+      "base": "know",
+      "meaning": "saber / conocer",
+      "past": "knew",
+      "participle": "known",
+      "third": "knows",
+      "ing": "knowing"
+    },
+    {
+      "base": "leave",
+      "meaning": "salir / dejar",
+      "past": "left",
+      "participle": "left",
+      "third": "leaves",
+      "ing": "leaving"
+    },
+    {
+      "base": "allow",
+      "meaning": "permitir",
+      "past": "allowed",
+      "participle": "allowed",
+      "third": "allows",
+      "ing": "allowing"
+    },
+    {
+      "base": "configure",
+      "meaning": "configurar",
+      "past": "configured",
+      "participle": "configured",
+      "third": "configures",
+      "ing": "configuring"
+    },
+    {
+      "base": "advertise",
+      "meaning": "anunciar / publicar (una ruta)",
+      "past": "advertised",
+      "participle": "advertised",
+      "third": "advertises",
+      "ing": "advertising"
+    },
+    {
+      "base": "connect",
+      "meaning": "conectar",
+      "past": "connected",
+      "participle": "connected",
+      "third": "connects",
+      "ing": "connecting"
+    },
+    {
+      "base": "forward",
+      "meaning": "reenviar",
+      "past": "forwarded",
+      "participle": "forwarded",
+      "third": "forwards",
+      "ing": "forwarding"
+    },
+    {
+      "base": "learn",
+      "meaning": "aprender",
+      "past": "learned",
+      "participle": "learned",
+      "third": "learns",
+      "ing": "learning"
+    },
+    {
+      "base": "route",
+      "meaning": "enrutar",
+      "past": "routed",
+      "participle": "routed",
+      "third": "routes",
+      "ing": "routing"
+    },
+    {
+      "base": "switch",
+      "meaning": "conmutar",
+      "past": "switched",
+      "participle": "switched",
+      "third": "switches",
+      "ing": "switching"
+    },
+    {
+      "base": "fail",
+      "meaning": "fallar",
+      "past": "failed",
+      "participle": "failed",
+      "third": "fails",
+      "ing": "failing"
+    },
+    {
+      "base": "support",
+      "meaning": "soportar / admitir",
+      "past": "supported",
+      "participle": "supported",
+      "third": "supports",
+      "ing": "supporting"
+    }
+  ]
+}

@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#10243a"><meta name="description" content="Diccionario técnico Cisco inglés-español y mejorador de fotografías offline.">
+<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon.svg" type="image/svg+xml">
+<title>Cisco NetLex Offline</title><link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header><div class="brand"><div class="logo">CN</div><div><h1>Cisco NetLex</h1><p>Diccionario técnico · CCNA / CCNP / CCIE</p></div></div><span class="offline" id="netState">● Preparando</span></header>
+<nav class="tabs"><button class="tab active" data-tab="dictionary">Diccionario</button><button class="tab" data-tab="camera">Mejorar foto</button><button class="tab" data-tab="about">Acerca de</button></nav>
+<main>
+<section id="dictionary" class="panel active">
+<div class="hero"><span class="eyebrow">GLOSARIO TÉCNICO DE REDES</span><h2>Aprende Cisco en ambos idiomas</h2><p>Busca términos, comandos y conceptos de networking. Funciona sin conexión.</p></div>
+<label class="searchlabel" for="search">Palabra o concepto en inglés o español</label>
+<div class="searchrow"><input id="search" type="search" placeholder="Ej. routing, neighbor, switch..." autocomplete="off"><button id="clearSearch" aria-label="Limpiar">×</button></div>
+<div class="filters"><button class="filter active" data-level="Todos">Todos</button><button class="filter" data-level="CCNA">CCNA</button><button class="filter" data-level="CCNP">CCNP</button><button class="filter" data-level="CCIE">CCIE</button></div>
+<div id="results" class="results"></div>
+<div id="detail" class="detail hidden"></div>
+<div class="smallnote">La base incluida es una colección inicial de estudio; puedes ampliarla con tus propios apuntes y glosarios.</div>
+</section>
+<section id="camera" class="panel">
+<div class="hero"><span class="eyebrow">HERRAMIENTA DE IMAGEN</span><h2>Mejora tus fotografías</h2><p>Captura o selecciona una imagen. El procesamiento se realiza en el dispositivo.</p></div>
+<div class="camera-actions"><button class="primary" id="openCamera">Abrir cámara</button><label class="secondary filebutton">Seleccionar foto<input id="fileInput" type="file" accept="image/*" capture="environment"></label></div>
+<video id="video" playsinline autoplay class="hidden"></video>
+<div class="camera-actions hidden" id="captureRow"><button class="primary" id="capture">Tomar fotografía</button><button class="secondary" id="stopCamera">Cerrar cámara</button></div>
+<div id="imageArea" class="imagearea hidden"><div class="imagegrid"><div><b>Original</b><canvas id="originalCanvas"></canvas></div><div><b>Mejorada</b><canvas id="enhancedCanvas"></canvas></div></div>
+<div class="controls"><label>Nitidez <input id="sharpness" type="range" min="0" max="100" value="45"></label><label>Escalado <select id="scale"><option value="1">1× (original)</option><option value="1.5">1.5×</option><option value="2" selected>2×</option></select></label><button class="primary" id="enhance">Procesar imagen</button><button class="secondary" id="download">Guardar imagen mejorada</button></div>
+<p class="smallnote">El escalado aumenta el tamaño en píxeles y el filtro refuerza bordes. No recupera detalles que no existan en la foto original ni equivale a una superresolución profesional con IA.</p></div>
+<p id="cameraStatus" class="status">La cámara requiere permiso. En algunos navegadores solo funciona mediante HTTPS o localhost.</p>
+</section>
+<section id="about" class="panel">
+<div class="hero"><span class="eyebrow">INFORMACIÓN</span><h2>Tu asistente de redes, sin Internet</h2><p>Cisco NetLex Offline está pensado como herramienta de consulta y estudio.</p></div>
+<div class="info-card"><h3>Contenido y alcance</h3><ul><li>Glosario técnico inicial de switching, routing, OSPF, BGP, VLAN, seguridad y troubleshooting.</li><li>Explicaciones y ejemplos de comandos de laboratorio.</li><li>Conjugación de verbos ingleses frecuentes en 12 tiempos verbales.</li><li>Procesamiento local de fotografías.</li></ul></div>
+<div class="info-card"><h3>Uso sin conexión</h3><p>Instala la aplicación desde un sitio HTTPS y ábrela una vez con Internet para que el navegador guarde sus archivos. Después podrás abrirla sin conexión. La primera instalación requiere conexión.</p></div>
+<div class="info-card"><h3>Documentación Cisco</h3><p>Esta aplicación no sustituye los cursos ni la documentación oficial de Cisco. No incluye copias completas de materiales protegidos. Puedes ampliar el glosario con contenido propio autorizado.</p></div>
+</section>
+</main>
+<footer> Cisco NetLex Offline · Herramienta independiente de estudio. No está afiliada a Cisco.</footer>
+<script src="app.js"></script>
+</body></html>
